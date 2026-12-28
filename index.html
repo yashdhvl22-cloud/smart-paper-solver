@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Paper Solver AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f6fb;
+ color:#172033;
+}
+header{
+ background:#172554;
+ color:white;
+ padding:22px;
+ text-align:center;
+}
+header h1{margin:0;font-size:25px}
+header p{color:#cbd5e1}
+.container{
+ max-width:650px;
+ margin:25px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:16px;
+ margin-bottom:18px;
+ box-shadow:0 3px 15px #0000000d;
+}
+h2{font-size:19px}
+.upload{
+ border:2px dashed #94a3b8;
+ border-radius:12px;
+ padding:30px 12px;
+ text-align:center;
+ background:#f8fafc;
+}
+input,select,button{
+ width:100%;
+ padding:13px;
+ margin-top:12px;
+ border-radius:9px;
+ border:1px solid #cbd5e1;
+ font-size:15px;
+}
+button{
+ background:#2563eb;
+ color:white;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+.secondary{background:#0f766e}
+#status{color:#2563eb;font-weight:bold}
+#result{
+ white-space:pre-wrap;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+footer{text-align:center;color:#64748b;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 Smart Paper Solver AI</h1>
+<p>Your AI-powered study assistant</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📄 Upload Question Paper</h2>
+<div class="upload">
+<p>Upload your question paper</p>
+<input type="file" id="paper"
+accept=".pdf,.png,.jpg,.jpeg">
+<p id="filename">No file selected</p>
+</div>
+</div>
+
+<div class="card">
+<h2>🎓 Student Details</h2>
+
+<label>Choose Standard</label>
+<select id="standard">
+<option>Class 8</option>
+<option>Class 9</option>
+<option>Class 10</option>
+<option>Class 11</option>
+<option>Class 12</option>
+</select>
+
+<label>Choose Subject</label>
+<select id="subject">
+<option>Science</option>
+<option>Mathematics</option>
+<option>English</option>
+<option>Social Science</option>
+<option>Hindi</option>
+<option>Marathi</option>
+</select>
+
+<label>Answer Language</label>
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+<option>Marathi</option>
+</select>
+
+<button id="solve" onclick="solvePaper()">
+✨ Generate Answers
+</button>
+
+<p id="status"></p>
+</div>
+
+<div class="card">
+<h2>📝 Answer Sheet Preview</h2>
+<div id="result">
+Your generated answers will appear here.
+</div>
+<button class="secondary" onclick="downloadPDF()">
+Download Answer Sheet PDF
+</button>
+</div>
+
+</div>
+
+<footer>
+Smart Paper Solver AI © 2026
+</footer>
+
+<script>
+const paper = document.getElementById("paper");
+
+paper.addEventListener("change",()=>{
+ const file=paper.files[0];
+ document.getElementById("filename").textContent=
+ file ? file.name : "No file selected";
+});
+
+async function solvePaper(){
+ const file=paper.files[0];
+
+ if(!file){
+  alert("Please upload a question paper first.");
+  return;
+ }
+
+ alert("Frontend ready! OCR and AI backend integration is the next development step.");
+}
+
+function downloadPDF(){
+ alert("PDF generation will be enabled after backend integration.");
+}
+</script>
+
+</body>
+</html>
